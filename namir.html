@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4B071C">
+
+<title>Friend Two | YOUR GROUP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --maroon: #760F32;
+    --dark: #4B071C;
+    --deep: #A51E50;
+    --pink: #EBC4D1;
+    --white: #FFF8FA;
+    --text: #54152B;
+    --muted: #806773;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* =================================
+   ANIME ADVENTURE JOURNEY EFFECTS
+================================= */
+
+/* Map Intro Transition */
+
+.map-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background:
+        radial-gradient(circle at center, #A51E50 0%, #760F32 45%, #4B071C 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+    pointer-events: none;
+    animation: mapIntroExit 1.8s ease forwards;
+}
+
+.map-intro::before {
+    content: "";
+    position: absolute;
+    width: 180%;
+    height: 180%;
+    background:
+        repeating-linear-gradient(
+            35deg,
+            transparent 0px,
+            transparent 45px,
+            #ffffff12 46px,
+            transparent 48px
+        );
+    animation: mapRotate 12s linear infinite;
+}
+
+.map-intro::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid #ffffff55;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px #ffffff0c,
+        0 0 0 70px #ffffff08,
+        0 0 50px #ffffff35;
+    animation: mapCircle 1.5s ease-out forwards;
+}
+
+.map-intro-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    animation: adventureTitle 1.3s ease both;
+}
+
+.map-intro-icon {
+    font-size: 55px;
+    display: block;
+    margin-bottom: 15px;
+    animation: compassSpin 2s ease-in-out;
+}
+
+.map-intro-content h2 {
+    font-size: clamp(25px, 6vw, 42px);
+    letter-spacing: 5px;
+    font-weight: 900;
+    text-shadow: 0 0 20px #ffffff70;
+}
+
+.map-intro-content p {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 12px;
+    color: #FFE8EF;
+}
+
+@keyframes mapIntroExit {
+    0%, 65% {
+        opacity: 1;
+        visibility: visible;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes mapRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes mapCircle {
+    0% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+@keyframes adventureTitle {
+    0% {
+        opacity: 0;
+        transform: scale(0.65) translateY(35px);
+        filter: blur(10px);
+    }
+    70% {
+        transform: scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes compassSpin {
+    from {
+        transform: rotate(-180deg) scale(0.3);
+        opacity: 0;
+    }
+    to {
+        transform: rotate(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Floating Journey Particles */
+
+.journey-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.journey-particles span {
+    position: absolute;
+    bottom: -30px;
+    width: 7px;
+    height: 7px;
+    background: #A51E50;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 12px #A51E5080;
+    animation: windJourney 9s linear infinite;
+}
+
+.journey-particles span:nth-child(1) {
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.journey-particles span:nth-child(2) {
+    left: 20%;
+    animation-delay: 2s;
+    width: 5px;
+    height: 5px;
+}
+
+.journey-particles span:nth-child(3) {
+    left: 35%;
+    animation-delay: 4s;
+}
+
+.journey-particles span:nth-child(4) {
+    left: 50%;
+    animation-delay: 1s;
+    width: 4px;
+    height: 4px;
+}
+
+.journey-particles span:nth-child(5) {
+    left: 65%;
+    animation-delay: 3s;
+}
+
+.journey-particles span:nth-child(6) {
+    left: 78%;
+    animation-delay: 5s;
+    width: 6px;
+    height: 6px;
+}
+
+.journey-particles span:nth-child(7) {
+    left: 90%;
+    animation-delay: 2.5s;
+}
+
+.journey-particles span:nth-child(8) {
+    left: 43%;
+    animation-delay: 6s;
+    width: 4px;
+    height: 4px;
+}
+
+@keyframes windJourney {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(35px, -50vh) rotate(180deg);
+        opacity: 0.6;
+    }
+    85% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(-25px, -110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Adventure Entrance */
+
+@keyframes journeyText {
+    0% {
+        opacity: 0;
+        transform: translateX(-55px);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes journeyPhoto {
+    0% {
+        opacity: 0;
+        transform: translateX(90px) scale(0.75) rotate(8deg);
+        filter: blur(10px);
+    }
+    65% {
+        transform: translateX(-8px) scale(1.04) rotate(-2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes journeyLine {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 55px;
+        opacity: 1;
+    }
+}
+
+@keyframes journeyCard {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floatingPhoto {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes travelGlow {
+    0%, 100% {
+        box-shadow: 0 0 15px #A51E5020;
+    }
+    50% {
+        box-shadow: 0 0 30px #A51E5050;
+    }
+}
+
+nav {
+    animation: journeyText 0.9s ease 1.4s both;
+}
+
+.hero-label {
+    animation: journeyText 0.9s ease 1.5s both;
+}
+
+.hero h1 {
+    animation: journeyText 1s ease 1.7s both;
+}
+
+.hero-description {
+    animation: journeyText 1s ease 1.9s both;
+}
+
+.hero-buttons {
+    animation: journeyText 1s ease 2.1s both;
+}
+
+.hero-image {
+    animation: journeyPhoto 1.4s cubic-bezier(.2,.8,.2,1) 1.5s both;
+}
+
+.hero-image::before {
+    animation:
+        floatingPhoto 4s ease-in-out 3s infinite,
+        travelGlow 3s ease-in-out 3s infinite;
+}
+
+.profile-photo {
+    animation: floatingPhoto 4s ease-in-out 3s infinite;
+}
+
+.section-title {
+    animation: journeyCard 0.9s ease both;
+}
+
+.section-title div {
+    animation: journeyLine 1s ease 0.4s both;
+}
+
+.about-content,
+.education-card,
+.interest-box,
+.goal-box,
+.contact-box {
+    animation: journeyCard 1s ease both;
+}
+
+.hobby-card {
+    animation: journeyCard 0.8s ease both;
+}
+
+.hobby-card:nth-child(1) {
+    animation-delay: 0.15s;
+}
+
+.hobby-card:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.hobby-card:nth-child(3) {
+    animation-delay: 0.45s;
+}
+
+footer {
+    animation: journeyCard 1s ease both;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 3px 18px #4B071C12;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--maroon);
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--deep);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 530px;
+    padding: 65px 8%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 35px;
+    overflow: hidden;
+    background: linear-gradient(
+        115deg,
+        #FFF8FA 65%,
+        #F8E5EC 65%
+    );
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero-label {
+    color: var(--deep);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: var(--deep);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 480px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 30px;
+    background: var(--maroon);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--maroon);
+    color: var(--maroon);
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+/* HERO IMAGE */
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    width: 310px;
+    height: 390px;
+    background: var(--maroon);
+    border-radius: 150px 150px 25px 25px;
+    transform: rotate(5deg);
+}
+
+.profile-photo {
+    position: relative;
+    z-index: 1;
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 145px 145px 20px 20px;
+    border: 8px solid white;
+    box-shadow: 0 15px 40px #4B071C30;
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: var(--deep);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.section-title h2 {
+    color: var(--dark);
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.section-title div {
+    width: 55px;
+    height: 4px;
+    background: var(--deep);
+    border-radius: 10px;
+    margin: 15px auto 0;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid #F0D5DF;
+    border-radius: 20px;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* EDUCATION */
+
+.education {
+    background: #FFF0F5;
+}
+
+.education-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 27px;
+    background: white;
+    border-left: 5px solid var(--maroon);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #4B071C10;
+}
+
+.education-card h3 {
+    color: var(--maroon);
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* HOBBIES */
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.hobby-card {
+    background: white;
+    border: 1px solid #F0D5DF;
+    border-radius: 17px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #4B071C12;
+}
+
+.hobby-card h3 {
+    color: var(--maroon);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.hobby-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* INTERESTS */
+
+.interests {
+    background: #FFF0F5;
+}
+
+.interest-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.interest-box p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* FUTURE GOAL */
+
+.goal-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+    background: linear-gradient(135deg, #4B071C, #850F38);
+    color: white;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.goal-box h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.goal-box p {
+    color: #FFE8EF;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.italy-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 18px;
+    border: 1px solid #EBC4D1;
+    border-radius: 30px;
+    color: #FFE8EF;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: white;
+}
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid #F0D5DF;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.contact-box a {
+    color: var(--deep);
+    font-weight: bold;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--pink);
+    letter-spacing: 2px;
+    font-size: 16px;
+}
+
+/* BACK TO TOP */
+
+.top {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 50;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+
+    nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 55px 7% 65px;
+        gap: 45px;
+    }
+
+    .hero-text {
+        margin: auto;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image::before {
+        width: 245px;
+        height: 310px;
+    }
+
+    .profile-photo {
+        width: 220px;
+        height: 275px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+
+    .about-content {
+        padding: 22px;
+    }
+
+    .hobby-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .education-card,
+    .interest-box,
+    .goal-box,
+    .contact-box {
+        padding: 23px 18px;
+    }
+
+    .map-intro-content h2 {
+        letter-spacing: 3px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+
+    .map-intro {
+        display: none;
+    }
+
+    .journey-particles {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIME MAP INTRO -->
+
+<div class="map-intro" aria-hidden="true">
+    <div class="map-intro-content">
+        <span class="map-intro-icon">🧭</span>
+        <h2>THE JOURNEY BEGINS</h2>
+        <p>EXPLORE • DISCOVER • TRAVEL</p>
+    </div>
+</div>
+
+<!-- FLOATING PARTICLES -->
+
+<div class="journey-particles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="index.html" class="logo">YOUR GROUP</a>
+
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#journey">JOURNEY</a>
+        <a href="#goal">GOAL</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <div class="hero-label">
+            WELCOME TO MY PORTFOLIO
+        </div>
+
+        <h1>
+            Hello, I'm<br>
+            <span>Friend Two</span>
+        </h1>
+
+        <p class="hero-description">
+            Write a short introduction about yourself here.
+            Add your interests, personality and goals.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#about" class="btn">
+                ABOUT ME
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                CONTACT ME
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="assets/friend-2.svg"
+             alt="Friend Two"
+             class="profile-photo">
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <div class="section-title">
+        <span>DISCOVER MY STORY</span>
+        <h2>About Me</h2>
+        <div></div>
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            Hello! I am Friend Two.
+            Welcome to my personal portfolio.
+            I enjoy travelling, photography and
+            exploring different places. I love discovering
+            new experiences and capturing beautiful
+            moments along the way.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section class="section education">
+
+    <div class="section-title">
+        <span>MY ACADEMIC JOURNEY</span>
+        <h2>Education</h2>
+        <div></div>
+    </div>
+
+    <div class="education-card">
+
+        <h3>Your Education Level</h3>
+
+        <p>
+            Your School / College
+        </p>
+
+        <p>
+            Educational Level: Add Your Level
+        </p>
+
+    </div>
+
+</section>
+
+<!-- HOBBIES -->
+
+<section class="section" id="journey">
+
+    <div class="section-title">
+        <span>MY INTERESTS & HOBBIES</span>
+        <h2>My Hobbies</h2>
+        <div></div>
+    </div>
+
+    <div class="hobby-grid">
+
+        <div class="hobby-card">
+            <h3>Hobby One</h3>
+            <p>
+                I love travelling and discovering
+                different places.
+            </p>
+        </div>
+
+        <div class="hobby-card">
+            <h3>Hobby Two</h3>
+            <p>
+                I enjoy taking photographs and
+                capturing beautiful moments.
+            </p>
+        </div>
+
+        <div class="hobby-card">
+            <h3>Hobby Three</h3>
+            <p>
+                Discovering new places and enjoying
+                different experiences.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INTERESTS -->
+
+<section class="section interests">
+
+    <div class="section-title">
+        <span>WHAT I ENJOY</span>
+        <h2>My Interests</h2>
+        <div></div>
+    </div>
+
+    <div class="interest-box">
+
+        <p>
+            Discovering new places, capturing beautiful
+            moments, exploring different environments
+            and enjoying new experiences.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FUTURE GOAL -->
+
+<section class="section" id="goal">
+
+    <div class="section-title">
+        <span>MY DREAM & AMBITION</span>
+        <h2>My Future Goal</h2>
+        <div></div>
+    </div>
+
+    <div class="goal-box">
+
+        <h3>My Dream: Add Your Goal</h3>
+
+        <p>
+            Describe your future goal here and why it is
+            important to you.
+        </p>
+
+        <div class="italy-tag">
+            YOUR NEXT ADVENTURE
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+
+    <div class="section-title">
+        <span>LET'S CONNECT</span>
+        <h2>Contact Information</h2>
+        <div></div>
+    </div>
+
+    <div class="contact-box">
+
+        <p>
+            Instagram:
+            <a href="https://www.instagram.com/your_username/"
+               target="_blank"
+               rel="noopener noreferrer">
+                @your_username
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>

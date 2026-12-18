@@ -1,0 +1,8 @@
+ASSET AND RIGHTS NOTE
+
+This demo template uses neutral SVG placeholder avatars instead of the original personal photographs.
+Personal names, social media handles and the original Google verification token were removed or replaced in the template copy.
+
+Before selling or publishing this package, the creator should confirm they have the rights to license the code and design, and review any third-party assets or contributions. Do not include private photos or personal information without permission.
+
+This package is a static front-end template only. It does not include backend functionality, user authentication, hosting, or a domain.

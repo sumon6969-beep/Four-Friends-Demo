@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4B071C">
+
+<title>Friend One | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --maroon: #760F32;
+    --dark: #4B071C;
+    --deep: #A51E50;
+    --pink: #EBC4D1;
+    --white: #FFF8FA;
+    --text: #54152B;
+    --muted: #806773;
+    --gold: #FFD36A;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* ROYAL INTRO SCREEN */
+
+.royal-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at center, #850F38 0%, #4B071C 48%, #16000A 100%);
+    animation: introExit 1s ease 3.1s forwards;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.royal-intro::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 2px solid #FFD36A;
+    border-radius: 50%;
+    box-shadow:
+        0 0 25px #FFD36A,
+        0 0 65px #A51E50,
+        inset 0 0 35px #FFD36A;
+    animation: royalCircle 2.5s ease forwards;
+}
+
+.royal-intro::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border: 1px solid #FFD36A55;
+    border-radius: 50%;
+    animation: royalCircle 2.8s ease forwards;
+}
+
+.intro-crown {
+    color: var(--gold);
+    font-size: 48px;
+    margin-bottom: 20px;
+    animation: crownReveal 1s ease both;
+    text-shadow: 0 0 25px #FFD36A;
+    z-index: 2;
+}
+
+.intro-title {
+    color: white;
+    font-size: clamp(25px, 6vw, 42px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #FFD36A;
+    animation: introText 1.2s ease .3s both;
+    z-index: 2;
+}
+
+.intro-subtitle {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 15px;
+    animation: introText 1s ease .8s both;
+    z-index: 2;
+}
+
+@keyframes introExit {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes royalCircle {
+    0% {
+        transform: scale(.1) rotate(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: scale(3.5) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+@keyframes crownReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.5);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes introText {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* GOLDEN PARTICLES */
+
+.royal-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.royal-particles span {
+    position: absolute;
+    bottom: -20px;
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 12px 3px #FFD36A99;
+    animation: goldenRise linear infinite;
+}
+
+.royal-particles span:nth-child(1) {
+    left: 8%;
+    animation-duration: 8s;
+}
+.royal-particles span:nth-child(2) {
+    left: 20%;
+    animation-duration: 11s;
+    animation-delay: 2s;
+}
+.royal-particles span:nth-child(3) {
+    left: 35%;
+    animation-duration: 9s;
+    animation-delay: 1s;
+}
+.royal-particles span:nth-child(4) {
+    left: 50%;
+    animation-duration: 12s;
+    animation-delay: 3s;
+}
+.royal-particles span:nth-child(5) {
+    left: 65%;
+    animation-duration: 8s;
+    animation-delay: 1.5s;
+}
+.royal-particles span:nth-child(6) {
+    left: 78%;
+    animation-duration: 10s;
+    animation-delay: 2.5s;
+}
+.royal-particles span:nth-child(7) {
+    left: 90%;
+    animation-duration: 9s;
+    animation-delay: 4s;
+}
+.royal-particles span:nth-child(8) {
+    left: 42%;
+    animation-duration: 13s;
+    animation-delay: 5s;
+}
+
+@keyframes goldenRise {
+    0% {
+        transform: translateY(0) scale(.4);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* ROYAL REVEAL ANIMATION */
+
+@keyframes royalReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes royalPhoto {
+    0% {
+        opacity: 0;
+        transform: scale(.75) rotate(5deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.04) rotate(-2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+nav {
+    animation: royalReveal .8s ease 3.1s both;
+}
+
+.hero-label {
+    animation: royalReveal .8s ease 3.3s both;
+}
+
+.hero h1 {
+    animation: royalReveal .9s ease 3.5s both;
+}
+
+.hero-description {
+    animation: royalReveal .9s ease 3.7s both;
+}
+
+.hero-buttons {
+    animation: royalReveal .9s ease 3.9s both;
+}
+
+.hero-image {
+    animation: royalPhoto 1.3s cubic-bezier(.2,.8,.2,1) 3.4s both;
+}
+
+.section-title,
+.about-content,
+.education-card,
+.journey-card,
+.activity-box,
+.goal-box,
+.contact-box {
+    animation: royalReveal 1s ease both;
+}
+
+/* CINEMATIC NAME EFFECT */
+
+.hero h1 span {
+    display: inline-block;
+    color: var(--deep);
+    background: linear-gradient(
+        90deg,
+        #A51E50,
+        #FFD36A,
+        #A51E50
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: nameShine 4s linear 4s infinite;
+}
+
+@keyframes nameShine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 3px 18px #4B071C12;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--maroon);
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--deep);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 530px;
+    padding: 65px 8%;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 35px;
+    overflow: hidden;
+    background: linear-gradient(115deg, #FFF8FA 65%, #F8E5EC 65%);
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero-label {
+    color: var(--deep);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 480px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 30px;
+    background: var(--maroon);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--maroon);
+    color: var(--maroon);
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+/* HERO IMAGE AND ROYAL AURA */
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    width: 310px;
+    height: 390px;
+    background: var(--maroon);
+    border-radius: 150px 150px 25px 25px;
+    transform: rotate(5deg);
+    box-shadow:
+        0 0 20px #A51E5070,
+        0 0 45px #A51E5045;
+    animation: royalAura 3s ease-in-out 4.5s infinite;
+}
+
+.hero-image::after {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 410px;
+    border: 2px solid var(--gold);
+    border-radius: 160px 160px 30px 30px;
+    opacity: .65;
+    transform: rotate(-5deg);
+    animation: energyRing 8s linear 4.5s infinite;
+    z-index: 0;
+}
+
+.profile-photo {
+    position: relative;
+    z-index: 1;
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 145px 145px 20px 20px;
+    border: 8px solid white;
+    box-shadow:
+        0 15px 40px #4B071C30,
+        0 0 20px #FFD36A55;
+}
+
+@keyframes royalAura {
+    0%, 100% {
+        box-shadow:
+            0 0 20px #A51E5070,
+            0 0 45px #A51E5045;
+    }
+    50% {
+        box-shadow:
+            0 0 35px #FFD36A99,
+            0 0 75px #A51E50AA;
+    }
+}
+
+@keyframes energyRing {
+    0% {
+        transform: rotate(-5deg) scale(1);
+    }
+    50% {
+        transform: rotate(5deg) scale(1.04);
+    }
+    100% {
+        transform: rotate(-5deg) scale(1);
+    }
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: var(--deep);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.section-title h2 {
+    color: var(--dark);
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.section-title div {
+    width: 55px;
+    height: 4px;
+    background: var(--deep);
+    border-radius: 10px;
+    margin: 15px auto 0;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid #F0D5DF;
+    border-radius: 20px;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* EDUCATION */
+
+.education {
+    background: #FFF0F5;
+}
+
+.education-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 27px;
+    background: white;
+    border-left: 5px solid var(--maroon);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #4B071C10;
+}
+
+.education-card h3 {
+    color: var(--maroon);
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* JOURNEY */
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.journey-card {
+    background: white;
+    border: 1px solid #F0D5DF;
+    border-radius: 17px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.journey-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #4B071C12;
+}
+
+.journey-card h3 {
+    color: var(--maroon);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.journey-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CURRENT ACTIVITIES */
+
+.activities {
+    background: #FFF0F5;
+}
+
+.activity-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.activity-box p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* FUTURE GOAL */
+
+.goal-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+    background: linear-gradient(135deg, #4B071C, #850F38);
+    color: white;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.goal-box h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.goal-box p {
+    color: #FFE8EF;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* CONTACT */
+
+.contact {
+    background: white;
+}
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid #F0D5DF;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.contact-box a {
+    color: var(--deep);
+    font-weight: bold;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--pink);
+    letter-spacing: 2px;
+    font-size: 16px;
+}
+
+/* BACK TO TOP */
+
+.top {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 50;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 55px 7% 65px;
+        gap: 45px;
+    }
+
+    .hero-text {
+        margin: auto;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image::before {
+        width: 245px;
+        height: 310px;
+    }
+
+    .hero-image::after {
+        width: 260px;
+        height: 325px;
+    }
+
+    .profile-photo {
+        width: 220px;
+        height: 275px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+
+    .about-content {
+        padding: 22px;
+    }
+
+    .journey-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .education-card,
+    .activity-box,
+    .goal-box,
+    .contact-box {
+        padding: 23px 18px;
+    }
+
+    .intro-subtitle {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ROYAL INTRO -->
+
+<div class="royal-intro">
+    <div class="intro-crown">♛</div>
+    <div class="intro-title">THE ROYAL AWAKENING</div>
+    <div class="intro-subtitle">FRIEND ONE</div>
+</div>
+
+<!-- GOLDEN PARTICLES -->
+
+<div class="royal-particles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="index.html" class="logo">YOUR GROUP</a>
+
+    <div class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#journey">JOURNEY</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <div class="hero-label">WELCOME TO MY PORTFOLIO</div>
+
+        <h1>
+            Hello, I'm<br>
+            <span>Friend One</span>
+        </h1>
+
+        <p class="hero-description">
+            I am a student who enjoys travelling,
+            photography, exploring new places and learning
+            about technology. I am working towards my dream
+            of becoming a skilled Web Developer.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#about" class="btn">
+                ABOUT ME
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                CONTACT ME
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="assets/friend-1.svg"
+             alt="Friend One"
+             class="profile-photo">
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <div class="section-title">
+        <span>DISCOVER MY STORY</span>
+        <h2>About Me</h2>
+        <div></div>
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            Welcome to my personal portfolio.
+            I am Friend One, a student who enjoys
+            exploring new places, photography and learning
+            new things. I am passionate about technology
+            and interested in building my future through
+            creativity and knowledge.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section class="section education">
+
+    <div class="section-title">
+        <span>MY ACADEMIC JOURNEY</span>
+        <h2>Education</h2>
+        <div></div>
+    </div>
+
+    <div class="education-card">
+
+        <h3>Your Education Level</h3>
+
+        <p>
+            Your School / College
+        </p>
+
+        <p>
+            Educational Level: Add Your Level
+        </p>
+
+    </div>
+
+</section>
+
+<!-- JOURNEY -->
+
+<section class="section" id="journey">
+
+    <div class="section-title">
+        <span>MY INTERESTS & HOBBIES</span>
+        <h2>My Journey</h2>
+        <div></div>
+    </div>
+
+    <div class="journey-grid">
+
+        <div class="journey-card">
+            <h3>Hobby One</h3>
+            <p>
+                Exploring different places and enjoying
+                new experiences.
+            </p>
+        </div>
+
+        <div class="journey-card">
+            <h3>Hobby Two</h3>
+            <p>
+                Capturing beautiful moments through
+                my camera.
+            </p>
+        </div>
+
+        <div class="journey-card">
+            <h3>Hobby Three</h3>
+            <p>
+                Discovering new places and learning
+                about them.
+            </p>
+        </div>
+
+        <div class="journey-card">
+            <h3>Hobby Four</h3>
+            <p>
+                Enjoying different video games
+                in my free time.
+            </p>
+        </div>
+
+        <div class="journey-card">
+            <h3>Hobby Five</h3>
+            <p>
+                Exploring places and creating memories
+                with my friends.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CURRENT ACTIVITIES -->
+
+<section class="section activities">
+
+    <div class="section-title">
+        <span>MY PRESENT LIFE</span>
+        <h2>Current Activities</h2>
+        <div></div>
+    </div>
+
+    <div class="activity-box">
+
+        <p>
+            Add a short description of your current activities here.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FUTURE GOAL -->
+
+<section class="section">
+
+    <div class="section-title">
+        <span>MY DREAM & AMBITION</span>
+        <h2>My Future Goal</h2>
+        <div></div>
+    </div>
+
+    <div class="goal-box">
+
+        <h3>My Dream: Add Your Goal</h3>
+
+        <p>
+            My dream is to become a skilled Web Developer
+            in the future. I want to improve my coding skills,
+            learn new technologies, and create beautiful and
+            useful websites through my knowledge and creativity.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+
+    <div class="section-title">
+        <span>LET'S CONNECT</span>
+        <h2>Contact Information</h2>
+        <div></div>
+    </div>
+
+    <div class="contact-box">
+
+        <p>
+            Instagram:
+            <a href="https://www.instagram.com/your_username/"
+               target="_blank"
+               rel="noopener noreferrer">
+                @your_username
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <strong>YOUR GROUP – OUR STORIES</strong>
+
+    <br>
+
+    Friend One | Personal Portfolio
+
+    <br>
+
+    Made With Friendship & Love
+
+    <br>
+
+    © 2026 YOUR GROUP. Customize this footer.
+
+</footer>
+
+<button class="top"
+        onclick="window.scrollTo({top:0, behavior:'smooth'})"
+        aria-label="Back to top">
+    ↑
+</button>
+
+</body>
+</html>
+```

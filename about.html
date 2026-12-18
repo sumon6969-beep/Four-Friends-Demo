@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | YOUR GROUP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8fa;
+    color: #3b1723;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #4b071c, #850f38);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd5df;
+}
+
+.hero {
+    background: linear-gradient(135deg, #4b071c, #850f38);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #ffe5ec;
+}
+
+.container {
+    width: 88%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section {
+    padding: 65px 0;
+}
+
+.section-title {
+    color: #760f32;
+    font-size: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.section-text {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    font-size: 16px;
+    color: #684451;
+}
+
+.about-card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(118,15,50,0.08);
+    margin-top: 25px;
+    border: 1px solid #f2dce3;
+}
+
+.about-card h3 {
+    color: #850f38;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.founder {
+    background: linear-gradient(135deg, #fff0f4, #ffffff);
+    border: 1px solid #edcbd6;
+    text-align: center;
+    padding: 40px 25px;
+    border-radius: 20px;
+    margin-top: 25px;
+}
+
+.founder h2 {
+    color: #760f32;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.founder .role {
+    color: #a02b51;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.member {
+    background: white;
+    padding: 25px 12px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #f0d7df;
+    box-shadow: 0 5px 18px rgba(118,15,50,0.07);
+    transition: 0.3s;
+}
+
+.member:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(118,15,50,0.13);
+}
+
+.member h3 {
+    color: #760f32;
+    font-size: 17px;
+}
+
+.member span {
+    color: #98717e;
+    font-size: 13px;
+}
+
+.quote {
+    background: #760f32;
+    color: white;
+    padding: 45px 25px;
+    text-align: center;
+    border-radius: 20px;
+    margin-top: 25px;
+}
+
+.quote h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.quote p {
+    color: #ffe5ec;
+    font-style: italic;
+}
+
+footer {
+    background: #350514;
+    color: #f9dce5;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 40px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.back-home {
+    display: inline-block;
+    background: #850f38;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.back-home:hover {
+    background: #4b071c;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .team {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .about-card {
+        padding: 25px 20px;
+    }
+}
+
+@media(max-width: 380px) {
+    .team {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">YOUR GROUP</div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="#story">STORY</a>
+        <a href="#founder">FOUNDER</a>
+        <a href="#team">TEAM</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>ABOUT YOUR GROUP</h1>
+    <p>Four Individuals, One Friendship, Endless Memories.</p>
+</div>
+
+<section id="story">
+    <div class="container">
+        <h2 class="section-title">Our Story</h2>
+
+        <p class="section-text">
+            YOUR GROUP is a friendship-based website created by
+            Friend One to highlight the unique personalities,
+            stories, interests and journeys of four special friends.
+        </p>
+
+        <div class="about-card">
+            <h3>Why We Created This Website</h3>
+
+            <p>
+                The main purpose of creating YOUR GROUP is to share
+                our friendship with the world. We want people to discover
+                who we are, learn about our individual personalities and
+                see the special bond we share.
+            </p>
+
+            <p style="margin-top:15px;">
+                This website is more than just a collection of profiles.
+                It is a digital place where our friendship, experiences,
+                dreams and memories come together.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="founder">
+    <div class="container">
+        <h2 class="section-title">Group Member</h2>
+
+        <div class="founder">
+            <h2>Friend One</h2>
+            <p class="role">Group Member of YOUR GROUP</p>
+
+            <p>
+                Friend One is the creator of this website template.
+                He developed this website with the vision of bringing the
+                stories and identities of all four friends together in
+                one place.
+            </p>
+
+            <p style="margin-top:12px;">
+                His idea is to celebrate friendship and create something
+                meaningful that represents all four members.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="team">
+    <div class="container">
+        <h2 class="section-title">Meet the Your Group</h2>
+
+        <p class="section-text">
+            Four unique personalities, different dreams and one special bond.
+        </p>
+
+        <div class="team">
+            <div class="member">
+                <h3>Friend One</h3>
+                <span>Group Member</span>
+            </div>
+
+            <div class="member">
+                <h3>Friend Two</h3>
+                <span>YOUR GROUP Member</span>
+            </div>
+
+            <div class="member">
+                <h3>Friend Three</h3>
+                <span>YOUR GROUP Member</span>
+            </div>
+
+            <div class="member">
+                <h3>Friend Four</h3>
+                <span>YOUR GROUP Member</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2 class="section-title">Our Bond & Future</h2>
+
+        <p class="section-text">
+            We have been friends for a long time. Throughout our journey,
+            we have visited different places together, shared beautiful
+            experiences and created unforgettable memories.
+        </p>
+
+        <p class="section-text" style="margin-top:18px;">
+            Our journey is not over yet. We believe there are many more
+            places to explore, memories to create and dreams to achieve
+            together. InshaAllah, we will continue this journey together
+            in the future, just as we have done since the beginning.
+        </p>
+
+        <div class="quote">
+            <h2>Our Mission</h2>
+
+            <p>
+                To celebrate friendship, preserve our memories, share
+                our stories and inspire others with the beauty of
+                genuine friendship.
+            </p>
+
+            <h3 style="margin-top:22px;">
+                YOUR GROUP — Four Individuals, One Friendship,
+                Endless Memories.
+            </h3>
+        </div>
+
+        <div style="text-align:center;">
+            <a href="index.html" class="back-home">← Back to Home</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h3>YOUR GROUP</h3>
+    <p>Together in Memories, Together in Dreams, Together Forever.</p>
+    <p>© 2026 YOUR GROUP. Customize this footer.</p>
+</footer>
+
+</body>
+</html>
